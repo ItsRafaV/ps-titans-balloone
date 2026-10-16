@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+        <meta name="theme-color" content="#1c1917">
+
+        <title>Balloone</title>
+
+        <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+
+        <link rel="stylesheet" href="./css/main.css" />
+
+        <script type="module" src="./js/main.js"></script>
+    </head>
+
+    <body
+        class="
+            h-dvh p-3 sm:p-4
+            flex items-center justify-center
+            overflow-hidden overscroll-none select-none
+            font-sans text-neutral-300
+            bg-stone-900
+            bg-[radial-gradient(ellipse_at_50%_40%,#292524_0%,#1c1917_65%)]
+            [-webkit-tap-highlight-color:transparent]
+        "
+    >
+        <main
+            class="
+                relative w-full h-full overflow-hidden
+                rounded-[1.25rem]
+                border border-stone-800 hover:border-orange-900
+                transition-colors
+                bg-[radial-gradient(ellipse_at_50%_45%,#292524_0%,#0c0a09_70%)]
+                shadow-[0_30px_80px_-20px_rgba(0,0,0,.8),inset_0_0_60px_rgba(0,0,0,.45)]
+            "
+        >
+            <!-- Vídeo da câmera -->
+            <img
+                id="cam"
+                alt="Stream da câmera"
+                class="
+                    absolute inset-0 size-full
+                    object-cover
+                    opacity-0 transition-opacity duration-500
+                "
+            >
+
+            <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+                <!-- Grade -->
+                <div
+                    class="
+                        absolute inset-0
+                        bg-[linear-gradient(rgba(212,212,212,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(212,212,212,.035)_1px,transparent_1px)]
+                        bg-size-[44px_44px]
+                        mask-[radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]
+                    "
+                ></div>
+
+                <!-- Scanlines + Vinheta -->
+                <div
+                    class="
+                        absolute inset-0
+                        bg-[repeating-linear-gradient(0deg,rgba(255,255,255,.03)_0_1px,transparent_1px_3px),radial-gradient(ellipse_at_center,transparent_50%,rgba(0,0,0,.6)_100%)]
+                    "
+                ></div>
+
+                <div class="absolute inset-3.5 [&>span]:absolute">
+                    <!-- Cantos do HUD -->
+                    <span
+                        class="
+                            top-0 left-0 size-6
+                            border-t-2 border-l-2 border-orange-500
+                            rounded-tl-[.6rem]
+                        "
+                    ></span>
+
+                    <span
+                        class="
+                            top-0 right-0 size-6
+                            border-t-2 border-r-2 border-orange-500
+                            rounded-tr-[.6rem]
+                        "
+                    ></span>
+
+                    <span
+                        class="
+                            bottom-0 left-0 size-6
+                            border-b-2 border-l-2 border-orange-700
+                            rounded-bl-[.6rem]
+                        "
+                    ></span>
+
+                    <span
+                        class="
+                            bottom-0 right-0 size-6
+                            border-b-2 border-r-2 border-orange-700
+                            rounded-br-[.6rem]
+                        "
+                    ></span>
+
+                    <!-- Marcas centrais -->
+                    <span class="top-0 left-1/2 -translate-x-1/2 h-0.5 w-5 bg-orange-500/50"></span>
+                    <span class="bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-5 bg-orange-500/50"></span>
+                    <span class="left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-orange-500/50"></span>
+                    <span class="right-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-orange-500/50"></span>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="absolute inset-0 m-auto size-16" role="status" aria-label="Carregando vídeo">
+                <span class="absolute inset-0 rounded-full border-[3px] border-stone-800"></span>
+                <span
+                    class="
+                        absolute inset-0 rounded-full
+                        bg-[conic-gradient(from_0deg,transparent_0_35%,#ea580c)]
+                        animate-spin motion-reduce:animate-none
+                        mask-[radial-gradient(farthest-side,transparent_calc(100%-3px),#000_calc(100%-2px))]
+                    "
+                ></span>
+            </div>
+
+            <!-- Joystick (nipplejs) -->
+            <div
+                id="pad"
+                class="
+                    absolute touch-none
+                    size-36 sm:size-40 lg:size-48
+                    left-[max(1rem,env(safe-area-inset-left))]
+                    bottom-[max(1rem,env(safe-area-inset-bottom))]
+                    sm:left-8 sm:bottom-8
+                    lg:left-12 lg:bottom-12
+                "
+            ></div>
+
+            <!-- Botão de Tela Cheia -->
+            <button
+                type="button"
+                aria-label="Alternar tela cheia"
+                onclick="
+                    document.fullscreenElement
+                        ? document.exitFullscreen()
+                        : document.documentElement.requestFullscreen()
+                "
+                class="
+                    hidden pointer-coarse:block
+                    absolute bottom-6.5 right-6.5 z-50
+                    p-2.5 rounded-lg
+                    border border-orange-500/30
+                    text-orange-500 hover:text-orange-400
+                    bg-stone-900/80 hover:bg-stone-800
+                    backdrop-blur-sm
+                    transition-all cursor-pointer active:scale-95
+                "
+            >
+                <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+            </button>
+        </main>
+    </body>
+</html>
