@@ -1,5 +1,7 @@
 import nipplejs from "nipplejs";
 
+/* ========== Joystick ========== */
+
 const enviar = (x, y) => console.log("enviar", x, y);
 
 const joystick = nipplejs.create({
@@ -27,3 +29,21 @@ joystick.on("end", () => {
     x = y = 0;
     enviar(0, 0);
 });
+
+/* ========== Stream da câmera ========== */
+
+const STREAM_URL = `http://${location.hostname}:81/stream`;
+const cam = document.getElementById("cam");
+let reconectar;
+
+const carregarStream = () => {
+    clearTimeout(reconectar);
+    cam.removeAttribute("src");
+    reconectar = setTimeout(() => {
+        cam.src = `${STREAM_URL}?t=${Date.now()}`;
+    }, 200);
+};
+
+window.carregarStream = carregarStream;
+
+carregarStream();
