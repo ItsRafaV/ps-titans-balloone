@@ -1,0 +1,33 @@
+{
+  "name": "ps-titans-balloone",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItsRafaV/PS-Titans-Balloone.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ItsRafaV/PS-Titans-Balloone/issues"
+  },
+  "homepage": "https://github.com/ItsRafaV/PS-Titans-Balloone#readme",
+  "devDependencies": {
+    "vite": "^8.3.4"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "nipplejs": "^1.0.4",
+    "tailwindcss": "^4.3.3"
+  }
+}
