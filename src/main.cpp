@@ -4,6 +4,7 @@
 #include "web_server.h"
 
 void setup() {
+  Serial.begin(115200);
   accessPointBegin();
   cameraServerBegin();
   webServerBegin();

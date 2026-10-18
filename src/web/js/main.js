@@ -30,20 +30,38 @@ joystick.on("end", () => {
     enviar(0, 0);
 });
 
-/* ========== Stream da câmera ========== */
+/* ====== Stream da câmera ====== */
 
-const STREAM_URL = `http://${location.hostname}:81/stream`;
-const cam = document.getElementById("cam");
-let reconectar;
+const STREAM_URL = "http://192.168.4.1:81/stream";
+const RECONNECT_DELAY_MS = 1000;
 
-const carregarStream = () => {
-    clearTimeout(reconectar);
-    cam.removeAttribute("src");
-    reconectar = setTimeout(() => {
-        cam.src = `${STREAM_URL}?t=${Date.now()}`;
-    }, 200);
+const camera = document.getElementById("cam");
+const loader = document.getElementById("loader");
+const restartButton = document.getElementById("btn-reiniciar");
+
+let reconnectTimer = null;
+
+const refreshStream = () => {
+    clearTimeout(reconnectTimer);
+    camera.hidden = true;
+    loader.hidden = false;
+    camera.src = `${STREAM_URL}?t=${Date.now()}`;
 };
 
-window.carregarStream = carregarStream;
+camera.addEventListener("load", () => {
+    camera.hidden = false;
+    loader.hidden = true;
+});
 
-carregarStream();
+camera.addEventListener("error", () => {
+    camera.hidden = true;
+    loader.hidden = false;
+    reconnectTimer = setTimeout(refreshStream, RECONNECT_DELAY_MS);
+});
+
+restartButton.addEventListener("click", () => {
+    clearTimeout(reconnectTimer);
+    refreshStream();
+});
+
+refreshStream();

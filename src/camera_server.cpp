@@ -23,11 +23,16 @@ static constexpr int HREF_GPIO_NUM = 23;
 static constexpr int PCLK_GPIO_NUM = 22;
 
 static constexpr char STREAM_CONTENT_TYPE[] =
-    "multipart/x-mixed-replace;boundary=123456789000000000000987654321";
+    "multipart/x-mixed-replace;boundary=123456789000000000000987654321"
+  ;
 static constexpr char STREAM_BOUNDARY[] =
-    "\r\n--123456789000000000000987654321\r\n";
+    "\r\n--123456789000000000000987654321\r\n"
+  ;
 static constexpr char STREAM_PART[] =
-    "Content-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n";
+    "Content-Type: image/jpeg\r\nContent-Length: %u\r\n\r\n"
+  ;
+
+static constexpr int STREAM_PORT = 81;
 
 static httpd_handle_t streamServer = nullptr;
 
@@ -48,17 +53,20 @@ static esp_err_t streamHandler(httpd_req_t* request) {
     }
 
     result = httpd_resp_send_chunk(
-        request, STREAM_BOUNDARY, sizeof(STREAM_BOUNDARY) - 1);
+      request, STREAM_BOUNDARY, sizeof(STREAM_BOUNDARY) - 1
+    );
 
     if (result == ESP_OK) {
       const int headerLength = snprintf(
-          partHeader, sizeof(partHeader), STREAM_PART, frame->len);
+        partHeader, sizeof(partHeader), STREAM_PART, frame->len
+      );
       result = httpd_resp_send_chunk(request, partHeader, headerLength);
     }
 
     if (result == ESP_OK) {
       result = httpd_resp_send_chunk(
-          request, reinterpret_cast<const char*>(frame->buf), frame->len);
+        request, reinterpret_cast<const char*>(frame->buf), frame->len
+      );
     }
 
     esp_camera_fb_return(frame);
@@ -105,7 +113,7 @@ void cameraServerBegin() {
   }
 
   httpd_config_t serverConfig = HTTPD_DEFAULT_CONFIG();
-  serverConfig.server_port = 81;
+  serverConfig.server_port = STREAM_PORT;
   serverConfig.lru_purge_enable = true;
 
   const esp_err_t serverResult = httpd_start(&streamServer, &serverConfig);
@@ -116,14 +124,13 @@ void cameraServerBegin() {
   }
 
   const httpd_uri_t streamUri = {
-      .uri = "/stream",
-      .method = HTTP_GET,
-      .handler = streamHandler,
-      .user_ctx = nullptr,
+    .uri = "/stream",
+    .method = HTTP_GET,
+    .handler = streamHandler,
+    .user_ctx = nullptr,
   };
 
-  const esp_err_t handlerResult =
-      httpd_register_uri_handler(streamServer, &streamUri);
+  const esp_err_t handlerResult = httpd_register_uri_handler(streamServer, &streamUri);
   if (handlerResult != ESP_OK) {
     Serial.printf("Falha ao registrar /stream: 0x%x\n", handlerResult);
     httpd_stop(streamServer);
@@ -133,6 +140,7 @@ void cameraServerBegin() {
   }
 
   Serial.printf(
-      "Stream MJPEG disponível em http://%s:81/stream\n",
-      WiFi.softAPIP().toString().c_str());
+    "Stream mjpeg disponível em http://%s:%d/stream\n",
+    WiFi.softAPIP().toString().c_str(), STREAM_PORT
+  );
 }
