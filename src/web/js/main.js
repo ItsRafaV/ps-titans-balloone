@@ -1,0 +1,67 @@
+import nipplejs from "nipplejs";
+
+/* ========== Joystick ========== */
+
+const enviar = (x, y) => console.log("enviar", x, y);
+
+const joystick = nipplejs.create({
+    zone: document.getElementById("pad"),
+    mode: "static",
+    position: { left: "50%", top: "50%" },
+    size: pad.clientWidth * 0.8,
+    restOpacity: 1,
+    color: { front: "#ea580c", back: "rgba(234, 88, 12, .2)" },
+});
+
+let x = 0, y = 0, timer;
+
+joystick.on("start", () => {
+    timer = setInterval(() => enviar(x.toFixed(2), y.toFixed(2)), 40);
+});
+
+joystick.on("move", ({ data }) => {
+    x = data.vector.x;
+    y = data.vector.y;
+});
+
+joystick.on("end", () => {
+    clearInterval(timer);
+    x = y = 0;
+    enviar(0, 0);
+});
+
+/* ====== Stream da câmera ====== */
+
+const STREAM_URL = "http://192.168.4.1:81/stream";
+const RECONNECT_DELAY_MS = 1000;
+
+const camera = document.getElementById("cam");
+const loader = document.getElementById("loader");
+const restartButton = document.getElementById("btn-reiniciar");
+
+let reconnectTimer = null;
+
+const refreshStream = () => {
+    clearTimeout(reconnectTimer);
+    camera.hidden = true;
+    loader.hidden = false;
+    camera.src = `${STREAM_URL}?t=${Date.now()}`;
+};
+
+camera.addEventListener("load", () => {
+    camera.hidden = false;
+    loader.hidden = true;
+});
+
+camera.addEventListener("error", () => {
+    camera.hidden = true;
+    loader.hidden = false;
+    reconnectTimer = setTimeout(refreshStream, RECONNECT_DELAY_MS);
+});
+
+restartButton.addEventListener("click", () => {
+    clearTimeout(reconnectTimer);
+    refreshStream();
+});
+
+refreshStream();
