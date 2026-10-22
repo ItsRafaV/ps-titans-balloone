@@ -101,7 +101,7 @@ void cameraServerBegin() {
   cameraConfig.xclk_freq_hz = 20000000;
   cameraConfig.pixel_format = PIXFORMAT_JPEG;
   cameraConfig.frame_size = FRAMESIZE_QVGA;
-  cameraConfig.jpeg_quality = 25;
+  cameraConfig.jpeg_quality = 32;
   cameraConfig.fb_count = 2;
   cameraConfig.grab_mode = CAMERA_GRAB_LATEST;
   cameraConfig.fb_location = CAMERA_FB_IN_PSRAM;

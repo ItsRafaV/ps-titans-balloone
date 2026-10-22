@@ -16,5 +16,7 @@ void accessPointBegin() {
     return;
   }
 
+  WiFi.setSleep(false);
+
   Serial.printf("Ponto de acesso \"%s\" iniciado\n", AP_SSID);
 }
