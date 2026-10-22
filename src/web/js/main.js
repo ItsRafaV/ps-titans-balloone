@@ -64,4 +64,8 @@ restartButton.addEventListener("click", () => {
     refreshStream();
 });
 
-refreshStream();
+if (document.readyState === "complete") {
+    refreshStream();
+} else {
+    window.addEventListener("load", refreshStream);
+}
