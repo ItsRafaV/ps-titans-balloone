@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#1c1917">
+
+        <title>Balloone</title>
+
+        <link rel="icon" type="image/x-icon" href="/assets/favicon-CyLH2rsN.ico" />
+      <script type="module" crossorigin src="/assets/index-B7dUw8RN.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-CYKJ_ycD.css">
+    </head>
+
+    <body
+        class="
+            h-dvh overflow-hidden overscroll-none select-none bg-stone-900
+            pt-[max(.75rem,env(safe-area-inset-top))]
+            pr-[max(.75rem,env(safe-area-inset-right))]
+            pb-[max(.75rem,env(safe-area-inset-bottom))]
+            pl-[max(.75rem,env(safe-area-inset-left))]
+        "
+    >
+        <main
+            class="
+                relative size-full overflow-hidden touch-none
+                rounded-3xl border border-stone-800 shadow-2xl
+                bg-[radial-gradient(#292524,#0c0a09_70%)]
+            "
+        >
+            <div
+                id="loader"
+                role="status"
+                aria-label="Carregando vídeo"
+                class="
+                    absolute inset-0 m-auto size-16 rounded-full
+                    border-3 border-stone-800 border-t-orange-600
+                    animate-spin motion-reduce:animate-none
+                "
+            ></div>
+
+            <img
+                id="cam"
+                alt="Transmissão ao vivo da câmera do Balloone"
+                class="absolute inset-0 size-full object-cover pointer-events-none text-transparent"
+            >
+
+            <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
+                <div
+                    class="
+                        absolute inset-0
+                        bg-[linear-gradient(#ffffff09_1px,transparent_1px),linear-gradient(90deg,#ffffff09_1px,transparent_1px)]
+                        bg-size-[44px_44px]
+                        mask-[radial-gradient(#000_30%,transparent_80%)]
+                    "
+                ></div>
+
+                <div
+                    class="
+                        absolute inset-0
+                        bg-[repeating-linear-gradient(#ffffff08_0_1px,transparent_1px_3px),radial-gradient(transparent_55%,#0005)]
+                    "
+                ></div>
+
+                <div class="absolute inset-3.5 [&>span]:absolute [&>span]:border-orange-500">
+                    <span class="top-0 left-0 size-6 border-t-2 border-l-2 rounded-tl-lg"></span>
+                    <span class="top-0 right-0 size-6 border-t-2 border-r-2 rounded-tr-lg"></span>
+                    <span class="bottom-0 left-0 size-6 border-b-2 border-l-2 rounded-bl-lg"></span>
+                    <span class="bottom-0 right-0 size-6 border-b-2 border-r-2 rounded-br-lg"></span>
+
+                    <span class="top-0 inset-x-0 mx-auto h-0.5 w-5 bg-orange-500/50"></span>
+                    <span class="bottom-0 inset-x-0 mx-auto h-0.5 w-5 bg-orange-500/50"></span>
+                    <span class="left-0 inset-y-0 my-auto w-0.5 h-5 bg-orange-500/50"></span>
+                    <span class="right-0 inset-y-0 my-auto w-0.5 h-5 bg-orange-500/50"></span>
+                </div>
+            </div>
+
+            <div class="absolute top-8 right-7 pointer-events-none">
+                <img src="/assets/logo-knzS9AG8.png" alt="Logotipo da Titans" class="size-26 object-contain" loading="lazy">
+            </div>
+
+            <div id="pad" class="absolute left-10 bottom-10 size-36 lg:size-48"></div>
+
+            <div class="absolute right-8 bottom-8 flex gap-2">
+                <button
+                    id="btn-reiniciar"
+                    type="button"
+                    aria-label="Reiniciar transmissão"
+                    class="p-2.5 rounded-lg border border-orange-500/30 text-orange-500 bg-stone-900/80 hover:bg-stone-800 active:scale-95"
+                >
+                    <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+
+                <button
+                    id="btn-fullscreen"
+                    type="button"
+                    aria-label="Alternar tela cheia"
+                    onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()"
+                    class="p-2.5 rounded-lg border border-orange-500/30 text-orange-500 bg-stone-900/80 hover:bg-stone-800 active:scale-95 pointer-fine:hidden"
+                >
+                    <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                </button>
+            </div>
+        </main>
+    </body>
+</html>
