@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <math.h>
+#include "control_server.h"
 
 static constexpr uint8_t LEFT_IN1 = 13;
 static constexpr uint8_t LEFT_IN2 = 14;
@@ -28,6 +29,10 @@ static void writeMotor(uint8_t pinA, uint8_t pinB, float speed) {
 
   ledcWrite(pinA, speed > 0.0f ? duty : 0);
   ledcWrite(pinB, speed < 0.0f ? duty : 0);
+}
+
+void onRobotCommand(const RobotControlCommand& command) {
+  enginesControl(command.x, command.y);
 }
 
 void enginesControl(float x, float y) {

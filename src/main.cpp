@@ -11,11 +11,10 @@ void setup() {
   Serial.begin(115200);
 
   connectionStateBegin();
-
-  if (accessPointBegin() && cameraServerBegin() && webServerBegin()) {
+  if (accessPointBegin() && cameraServerBegin() && webServerBegin() && enginesBegin()){
     changeState(ConnectionState::CONECTANDO);
-    enginesBegin();
     controlServerBegin();
+    controlServerSetCommandHandler(onRobotCommand);
   } else {
     changeState(ConnectionState::FALHA);
   }
