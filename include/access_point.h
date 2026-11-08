@@ -1,3 +1,3 @@
 #pragma once
 
-void accessPointBegin();
+bool accessPointBegin();
