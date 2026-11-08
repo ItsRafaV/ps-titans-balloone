@@ -2,7 +2,29 @@ import nipplejs from "nipplejs";
 
 /* ========== Joystick ========== */
 
-const enviar = (x, y) => console.log("enviar", x, y);
+let x = 0, y = 0, timer;
+let controlSocket;
+let controlReconnectTimer;
+
+const CONTROL_SOCKET_URL = `ws://${window.location.hostname}:82/`;
+const CONTROL_RECONNECT_DELAY_MS = 1000;
+
+const enviar = (x, y) => {
+    if (controlSocket?.readyState === WebSocket.OPEN) {
+        controlSocket.send(`${x},${y}`);
+    }
+};
+
+const conectarControle = () => {
+    clearTimeout(controlReconnectTimer);
+    controlSocket = new WebSocket(CONTROL_SOCKET_URL);
+
+    controlSocket.addEventListener("open", () => enviar(x, y));
+    controlSocket.addEventListener("close", () => {
+        controlReconnectTimer = setTimeout(conectarControle, CONTROL_RECONNECT_DELAY_MS);
+    });
+    controlSocket.addEventListener("error", () => controlSocket.close());
+};
 
 const joystick = nipplejs.create({
     zone: document.getElementById("pad"),
@@ -12,8 +34,6 @@ const joystick = nipplejs.create({
     restOpacity: 1,
     color: { front: "#ea580c", back: "rgba(234, 88, 12, .2)" },
 });
-
-let x = 0, y = 0, timer;
 
 joystick.on("start", () => {
     timer = setInterval(() => enviar(x.toFixed(2), y.toFixed(2)), 40);
@@ -29,6 +49,8 @@ joystick.on("end", () => {
     x = y = 0;
     enviar(0, 0);
 });
+
+conectarControle();
 
 /* ====== Stream da câmera ====== */
 
