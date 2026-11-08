@@ -78,7 +78,7 @@ static esp_err_t streamHandler(httpd_req_t* request) {
   return result;
 }
 
-void cameraServerBegin() {
+bool cameraServerBegin() {
   camera_config_t cameraConfig = {};
   cameraConfig.ledc_channel = LEDC_CHANNEL_0;
   cameraConfig.ledc_timer = LEDC_TIMER_0;
@@ -109,7 +109,7 @@ void cameraServerBegin() {
   const esp_err_t cameraResult = esp_camera_init(&cameraConfig);
   if (cameraResult != ESP_OK) {
     Serial.printf("Falha ao iniciar a câmera: 0x%x\n", cameraResult);
-    return;
+    return false;
   }
 
   httpd_config_t serverConfig = HTTPD_DEFAULT_CONFIG();
@@ -120,7 +120,7 @@ void cameraServerBegin() {
   if (serverResult != ESP_OK) {
     Serial.printf("Falha ao iniciar o servidor de vídeo: 0x%x\n", serverResult);
     esp_camera_deinit();
-    return;
+    return false;
   }
 
   const httpd_uri_t streamUri = {
@@ -136,11 +136,13 @@ void cameraServerBegin() {
     httpd_stop(streamServer);
     streamServer = nullptr;
     esp_camera_deinit();
-    return;
+    return false;
   }
 
   Serial.printf(
     "Stream mjpeg disponível em http://%s:%d/stream\n",
     WiFi.softAPIP().toString().c_str(), STREAM_PORT
   );
+
+  return true;
 }

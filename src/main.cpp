@@ -1,19 +1,28 @@
 #include <Arduino.h>
+#include "engines.h"
 #include "access_point.h"
 #include "camera_server.h"
 #include "control_server.h"
 #include "web_server.h"
+#include "connection_fsm.h"
 
 void setup() {
   Serial.begin(115200);
-  accessPointBegin();
-  cameraServerBegin();
-  webServerBegin();
-  controlServerBegin();
+
+  connectionStateBegin();
+  if (accessPointBegin() && cameraServerBegin() && webServerBegin()){
+    changeState(ConnectionState::CONECTANDO);
+    enginesBegin();
+    controlServerBegin();
+  } else {
+    changeState(ConnectionState::FALHA);
+  }
 }
 
 void loop() {
+  connectionStateUpdate();
   webServerHandle();
   controlServerHandle();
+  enginesHandle();
   delay(1);
 }
