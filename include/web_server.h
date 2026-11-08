@@ -1,4 +1,4 @@
 #pragma once
 
-void webServerBegin();
+bool webServerBegin();
 void webServerHandle();
