@@ -31,19 +31,19 @@ Instale o [PlatformIO IDE for VSCode](https://docs.platformio.org/en/latest/inte
 Na raiz do projeto, compile o firmware:
 
 ```bash
-pio run -e esp32wrover
+pio run
 ```
 
 Para gravar o firmware na ESP32:
 
 ```bash
-pio run -e esp32wrover -t upload
+pio run -t upload
 ```
 
 Para enviar os arquivos de `data/` à memória do LittleFS, primeiro execute `npm run build` e depois:
 
 ```bash
-pio run -e esp32wrover -t uploadfs
+pio run -t uploadfs
 ```
 
 ### Controle do robô via WebSocket
