@@ -1,9 +1,9 @@
 #include "camera_server.h"
+#include "esp_camera.h"
+#include "esp_http_server.h"
 
 #include <Arduino.h>
 #include <WiFi.h>
-#include "esp_camera.h"
-#include "esp_http_server.h"
 
 static constexpr int PWDN_GPIO_NUM = -1;
 static constexpr int RESET_GPIO_NUM = -1;

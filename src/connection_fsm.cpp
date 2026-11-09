@@ -1,50 +1,48 @@
 #include "connection_fsm.h"
-
-#include <WiFi.h>
-
 #include "access_point.h"
 #include "camera_server.h"
 #include "web_server.h"
+
+#include <WiFi.h>
 
 static constexpr uint8_t CONNECTED_STATE_LED_PIN = 27;
 
 ConnectionState currentState;
 
-void connectionStateBegin(){
+void connectionStateBegin() {
     changeState(ConnectionState::INICIALIZANDO);
     pinMode(CONNECTED_STATE_LED_PIN, OUTPUT);
     digitalWrite(CONNECTED_STATE_LED_PIN, LOW);
 }
 
-void connectionStateUpdate(){
-    switch (currentState)
-    {
-    case ConnectionState::INICIALIZANDO:
-        handleInitializing();
-        break;
+void connectionStateUpdate() {
+    switch (currentState) {
+        case ConnectionState::INICIALIZANDO:
+            handleInitializing();
+            break;
 
-    case ConnectionState::CONECTANDO:
-        handleConnecting();
-        break;
+        case ConnectionState::CONECTANDO:
+            handleConnecting();
+            break;
 
-    case ConnectionState::CONECTADO:
-        handleConnected();
-        break;
+        case ConnectionState::CONECTADO:
+            handleConnected();
+            break;
 
-    case ConnectionState::RECONECTANDO:
-        handleReconnecting();
-        break;
-    
-    default:
-        break;
+        case ConnectionState::RECONECTANDO:
+            handleReconnecting();
+            break;
+        
+        default:
+            break;
     }
 }
 
-ConnectionState getState(){
+ConnectionState getState() {
     return currentState;
 }
 
-bool isConnected(){
+bool isConnected() {
     return currentState == ConnectionState::CONECTADO;
 }
 
