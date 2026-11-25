@@ -8,22 +8,23 @@
 #include <Arduino.h>
 
 void setup() {
-  Serial.begin(115200);
+    Serial.begin(115200);
 
-  connectionStateBegin();
-  if (accessPointBegin() && cameraServerBegin() && webServerBegin() && enginesBegin()){
-    changeState(ConnectionState::CONECTANDO);
-    controlServerBegin();
-    controlServerSetCommandHandler(onRobotCommand);
-  } else {
-    changeState(ConnectionState::FALHA);
-  }
+    connectionStateBegin();
+    
+    if (accessPointBegin() && cameraServerBegin() && webServerBegin() && enginesBegin()) {
+        changeState(ConnectionState::CONECTANDO);
+        controlServerBegin();
+        controlServerSetCommandHandler(onRobotCommand);
+    } else {
+        changeState(ConnectionState::FALHA);
+    }
 }
 
 void loop() {
-  connectionStateUpdate();
-  webServerHandle();
-  controlServerHandle();
-  enginesHandle();
-  delay(1);
+    connectionStateUpdate();
+    webServerHandle();
+    controlServerHandle();
+    enginesHandle();
+    delay(1);
 }

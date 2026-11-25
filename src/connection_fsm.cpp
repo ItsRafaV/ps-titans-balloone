@@ -32,7 +32,7 @@ void connectionStateUpdate() {
         case ConnectionState::RECONECTANDO:
             handleReconnecting();
             break;
-        
+
         default:
             break;
     }
