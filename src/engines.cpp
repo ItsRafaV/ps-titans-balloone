@@ -19,7 +19,7 @@ static constexpr uint32_t PWM_FREQUENCY = 15000;
 static constexpr uint8_t PWM_RESOLUTION = 8;
 static constexpr uint32_t MAX_DUTY = 255;
 static constexpr uint32_t MIN_DUTY = 120;
-static constexpr uint32_t COMMAND_TIMEOUT_MS = 250;
+static constexpr uint32_t COMMAND_TIMEOUT_MS = 500;
 static constexpr float DEADBAND = 0.10f;
 
 static uint32_t lastCommandMs = 0;
@@ -81,6 +81,8 @@ bool enginesBegin() {
 
 void enginesHandle() {
     if (commandActive && millis() - lastCommandMs > COMMAND_TIMEOUT_MS) {
+        Serial.println("[ENGINES] PARADA FORÇADA");
+
         enginesStop();
     }
 }

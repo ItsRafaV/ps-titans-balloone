@@ -46,11 +46,11 @@ static void onWebSocketEvent(uint8_t client, WStype_t type,
     uint8_t* payload, size_t length) {
     switch (type) {
     case WStype_CONNECTED:
-        Serial.printf("Cliente de controle conectado: %u\n", client);
+        connectionStateSetControlConnected(true);
         break;
 
     case WStype_DISCONNECTED:
-        Serial.printf("Cliente de controle desconectado: %u\n", client);
+        connectionStateSetControlConnected(false);
         break;
 
     case WStype_TEXT: {
@@ -88,5 +88,4 @@ bool controlServerBegin(RobotControlCommandHandler handler) {
 
 void controlServerHandle() {
     controlServer.loop();
-    connectionStateSetControlConnected(controlServer.connectedClients() > 0);
 }

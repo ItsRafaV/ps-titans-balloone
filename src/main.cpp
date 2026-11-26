@@ -12,9 +12,9 @@ void setup() {
 
     connectionStateBegin();
     
-    if (accessPointBegin() && cameraServerBegin() && webServerBegin() &&
+    if (accessPointBegin() && webServerBegin() && cameraServerBegin() &&
         enginesBegin() && controlServerBegin(onRobotCommand)) {
-        changeState(ConnectionState::CONECTANDO);
+        changeState(ConnectionState::AGUARDANDO);
     } else {
         changeState(ConnectionState::FALHA);
     }

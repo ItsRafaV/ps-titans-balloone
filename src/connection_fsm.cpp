@@ -15,11 +15,11 @@ void connectionStateBegin() {
 
 void connectionStateUpdate() {
     if (controlConnected &&
-        (currentState == ConnectionState::CONECTANDO ||
-         currentState == ConnectionState::RECONECTANDO)) {
+        (currentState == ConnectionState::AGUARDANDO ||
+         currentState == ConnectionState::DESCONECTADO)) {
         changeState(ConnectionState::CONECTADO);
     } else if (!controlConnected && currentState == ConnectionState::CONECTADO) {
-        changeState(ConnectionState::RECONECTANDO);
+        changeState(ConnectionState::DESCONECTADO);
     }
 }
 
@@ -48,16 +48,16 @@ void changeState(ConnectionState newState) {
             Serial.println("[Estado da Conexão] INICIALIZANDO");
             break;
 
-        case ConnectionState::CONECTANDO:
-            Serial.println("[Estado da Conexão] CONECTANDO");
+        case ConnectionState::AGUARDANDO:
+            Serial.println("[Estado da Conexão] AGUARDANDO");
             break;
 
         case ConnectionState::CONECTADO:
             Serial.println("[Estado da Conexão] CONECTADO");
             break;
 
-        case ConnectionState::RECONECTANDO:
-            Serial.println("[Estado da Conexão] RECONECTANDO");
+        case ConnectionState::DESCONECTADO:
+            Serial.println("[Estado da Conexão] DESCONECTADO");
             break;
 
         case ConnectionState::FALHA:

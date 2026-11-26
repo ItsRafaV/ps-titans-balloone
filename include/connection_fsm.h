@@ -2,9 +2,9 @@
 
 enum ConnectionState {
     INICIALIZANDO,
-    CONECTANDO,
+    AGUARDANDO,
     CONECTADO,
-    RECONECTANDO,
+    DESCONECTADO,
     FALHA
 };
 
