@@ -54,7 +54,7 @@ conectarControle();
 
 /* ====== Stream da câmera ====== */
 
-const STREAM_URL = "http://192.168.4.1:81/stream";
+const STREAM_URL = `http://${window.location.hostname}:81/stream`;
 const RECONNECT_DELAY_MS = 1000;
 
 const camera = document.getElementById("cam");

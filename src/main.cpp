@@ -12,19 +12,18 @@ void setup() {
 
     connectionStateBegin();
     
-    if (accessPointBegin() && cameraServerBegin() && webServerBegin() && enginesBegin()) {
+    if (accessPointBegin() && cameraServerBegin() && webServerBegin() &&
+        enginesBegin() && controlServerBegin(onRobotCommand)) {
         changeState(ConnectionState::CONECTANDO);
-        controlServerBegin();
-        controlServerSetCommandHandler(onRobotCommand);
     } else {
         changeState(ConnectionState::FALHA);
     }
 }
 
 void loop() {
-    connectionStateUpdate();
     webServerHandle();
     controlServerHandle();
+    connectionStateUpdate();
     enginesHandle();
     delay(1);
 }

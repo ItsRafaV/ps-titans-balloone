@@ -1,41 +1,30 @@
 #include "connection_fsm.h"
-#include "access_point.h"
-#include "camera_server.h"
-#include "web_server.h"
 
-#include <WiFi.h>
+#include <Arduino.h>
 
-static constexpr uint8_t CONNECTED_STATE_LED_PIN = 27;
+static constexpr uint8_t CONNECTED_STATE_LED_PIN = 15;
 
-ConnectionState currentState;
+static ConnectionState currentState;
+static bool controlConnected = false;
 
 void connectionStateBegin() {
-    changeState(ConnectionState::INICIALIZANDO);
     pinMode(CONNECTED_STATE_LED_PIN, OUTPUT);
-    digitalWrite(CONNECTED_STATE_LED_PIN, LOW);
+    controlConnected = false;
+    changeState(ConnectionState::INICIALIZANDO);
 }
 
 void connectionStateUpdate() {
-    switch (currentState) {
-        case ConnectionState::INICIALIZANDO:
-            handleInitializing();
-            break;
-
-        case ConnectionState::CONECTANDO:
-            handleConnecting();
-            break;
-
-        case ConnectionState::CONECTADO:
-            handleConnected();
-            break;
-
-        case ConnectionState::RECONECTANDO:
-            handleReconnecting();
-            break;
-
-        default:
-            break;
+    if (controlConnected &&
+        (currentState == ConnectionState::CONECTANDO ||
+         currentState == ConnectionState::RECONECTANDO)) {
+        changeState(ConnectionState::CONECTADO);
+    } else if (!controlConnected && currentState == ConnectionState::CONECTADO) {
+        changeState(ConnectionState::RECONECTANDO);
     }
+}
+
+void connectionStateSetControlConnected(bool connected) {
+    controlConnected = connected;
 }
 
 ConnectionState getState() {
@@ -74,27 +63,5 @@ void changeState(ConnectionState newState) {
         case ConnectionState::FALHA:
             Serial.println("[Estado da Conexão] FALHA");
             break;
-    }
-}
-
-void handleInitializing() {
-    Serial.println("[Estado da Conexão] Inicializando sistema...");
-}
-
-void handleConnecting() {
-    if (WiFi.softAPgetStationNum() > 0) {
-        changeState(ConnectionState::CONECTADO);
-    }
-}
-
-void handleConnected() {
-    if (WiFi.softAPgetStationNum() == 0) {
-        changeState(ConnectionState::RECONECTANDO);
-    }
-}
-
-void handleReconnecting() {
-    if (WiFi.softAPgetStationNum() > 0) {
-        changeState(ConnectionState::CONECTADO);
     }
 }
