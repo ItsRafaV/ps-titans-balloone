@@ -1,41 +1,30 @@
 #include "connection_fsm.h"
-#include "access_point.h"
-#include "camera_server.h"
-#include "web_server.h"
 
-#include <WiFi.h>
+#include <Arduino.h>
 
-static constexpr uint8_t CONNECTED_STATE_LED_PIN = 27;
+static constexpr uint8_t CONNECTED_STATE_LED_PIN = 15;
 
-ConnectionState currentState;
+static ConnectionState currentState;
+static bool controlConnected = false;
 
 void connectionStateBegin() {
-    changeState(ConnectionState::INICIALIZANDO);
     pinMode(CONNECTED_STATE_LED_PIN, OUTPUT);
-    digitalWrite(CONNECTED_STATE_LED_PIN, LOW);
+    controlConnected = false;
+    changeState(ConnectionState::INICIALIZANDO);
 }
 
 void connectionStateUpdate() {
-    switch (currentState) {
-        case ConnectionState::INICIALIZANDO:
-            handleInitializing();
-            break;
-
-        case ConnectionState::CONECTANDO:
-            handleConnecting();
-            break;
-
-        case ConnectionState::CONECTADO:
-            handleConnected();
-            break;
-
-        case ConnectionState::RECONECTANDO:
-            handleReconnecting();
-            break;
-        
-        default:
-            break;
+    if (controlConnected &&
+        (currentState == ConnectionState::AGUARDANDO ||
+         currentState == ConnectionState::DESCONECTADO)) {
+        changeState(ConnectionState::CONECTADO);
+    } else if (!controlConnected && currentState == ConnectionState::CONECTADO) {
+        changeState(ConnectionState::DESCONECTADO);
     }
+}
+
+void connectionStateSetControlConnected(bool connected) {
+    controlConnected = connected;
 }
 
 ConnectionState getState() {
@@ -51,7 +40,7 @@ void changeState(ConnectionState newState) {
 
     digitalWrite(
         CONNECTED_STATE_LED_PIN,
-        currentState == ConnectionState::CONECTADO ? HIGH : LOW
+        currentState == ConnectionState::CONECTADO ? LOW : HIGH
     );
 
     switch (currentState) {
@@ -59,42 +48,20 @@ void changeState(ConnectionState newState) {
             Serial.println("[Estado da Conexão] INICIALIZANDO");
             break;
 
-        case ConnectionState::CONECTANDO:
-            Serial.println("[Estado da Conexão] CONECTANDO");
+        case ConnectionState::AGUARDANDO:
+            Serial.println("[Estado da Conexão] AGUARDANDO");
             break;
 
         case ConnectionState::CONECTADO:
             Serial.println("[Estado da Conexão] CONECTADO");
             break;
 
-        case ConnectionState::RECONECTANDO:
-            Serial.println("[Estado da Conexão] RECONECTANDO");
+        case ConnectionState::DESCONECTADO:
+            Serial.println("[Estado da Conexão] DESCONECTADO");
             break;
 
         case ConnectionState::FALHA:
             Serial.println("[Estado da Conexão] FALHA");
             break;
-    }
-}
-
-void handleInitializing() {
-    Serial.println("[Estado da Conexão] Inicializando sistema...");
-}
-
-void handleConnecting() {
-    if (WiFi.softAPgetStationNum() > 0) {
-        changeState(ConnectionState::CONECTADO);
-    }
-}
-
-void handleConnected() {
-    if (WiFi.softAPgetStationNum() == 0) {
-        changeState(ConnectionState::RECONECTANDO);
-    }
-}
-
-void handleReconnecting() {
-    if (WiFi.softAPgetStationNum() > 0) {
-        changeState(ConnectionState::CONECTADO);
     }
 }

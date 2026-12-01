@@ -1,22 +1,16 @@
 #pragma once
 
-#include <Arduino.h>
-
 enum ConnectionState {
     INICIALIZANDO,
-    CONECTANDO,
+    AGUARDANDO,
     CONECTADO,
-    RECONECTANDO,
+    DESCONECTADO,
     FALHA
 };
 
 void connectionStateBegin();
 void connectionStateUpdate();
-extern ConnectionState currentState;
+void connectionStateSetControlConnected(bool connected);
 ConnectionState getState();
 bool isConnected();
 void changeState(ConnectionState newState);
-void handleInitializing();
-void handleConnecting();
-void handleConnected();
-void handleReconnecting();

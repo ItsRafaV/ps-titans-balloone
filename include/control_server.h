@@ -7,7 +7,5 @@ struct RobotControlCommand {
 
 using RobotControlCommandHandler = void (*)(const RobotControlCommand& command);
 
-void controlServerBegin();
+bool controlServerBegin(RobotControlCommandHandler handler);
 void controlServerHandle();
-void controlServerSetCommandHandler(RobotControlCommandHandler handler);
-RobotControlCommand controlServerGetCommand();
