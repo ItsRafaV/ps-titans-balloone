@@ -40,7 +40,7 @@ void changeState(ConnectionState newState) {
 
     digitalWrite(
         CONNECTED_STATE_LED_PIN,
-        currentState == ConnectionState::CONECTADO ? HIGH : LOW
+        currentState == ConnectionState::CONECTADO ? LOW : HIGH
     );
 
     switch (currentState) {
