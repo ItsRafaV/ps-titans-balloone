@@ -45,17 +45,3 @@ Para enviar os arquivos de `data/` à memória do LittleFS, primeiro execute `np
 ```bash
 pio run -t uploadfs
 ```
-
-### Controle do robô via WebSocket
-
-O firmware disponibiliza o serviço de controle em `ws://192.168.4.1:82/`. A
-interface web conecta-se automaticamente e envia os eixos do joystick como
-texto no formato `x,y`, com cada valor no intervalo de `-1` a `1` (por
-exemplo, `0.50,-0.25`).
-
-Para encaminhar os comandos recebidos à lógica dos motores, registre um
-`RobotControlCommandHandler` com `controlServerSetCommandHandler()` no
-firmware. A estrutura `RobotControlCommand` disponibiliza os campos `x` e
-`y`; `controlServerGetCommand()` também permite consultar o comando mais
-recente. Se os comandos deixarem de chegar por 250 ms, o serviço envia
-automaticamente o comando neutro `(0, 0)` ao manipulador.
