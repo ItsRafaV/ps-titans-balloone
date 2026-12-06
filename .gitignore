@@ -5,3 +5,11 @@
 .vscode/ipch
 /data
 /node_modules
+/docs/html/
+/docs/latex/
+/docs/xml/
+/docs/rtf/
+/docs/man/
+/docs/docbook/
+Doxyfile.bak
+doxygen.log
