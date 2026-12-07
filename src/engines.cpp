@@ -4,8 +4,8 @@
 #include <math.h>
 #include "control_server.h"
 
-static constexpr uint8_t LEFT_IN1 = 13;
-static constexpr uint8_t LEFT_IN2 = 14;
+static constexpr uint8_t LEFT_IN1 = 12;
+static constexpr uint8_t LEFT_IN2 = 13;
 static constexpr uint8_t RIGHT_IN1 = 32;
 static constexpr uint8_t RIGHT_IN2 = 33;
 static constexpr uint8_t MOTOR_PINS[] = {
