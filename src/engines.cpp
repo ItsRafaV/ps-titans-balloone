@@ -21,8 +21,8 @@
 #include <Arduino.h>
 #include "control_server.h"
 
-static constexpr uint8_t LEFT_IN1 = 13;  ///< Pino IN1 de controle do motor esquerdo.
-static constexpr uint8_t LEFT_IN2 = 14;  ///< Pino IN2 de controle do motor esquerdo.
+static constexpr uint8_t LEFT_IN1 = 12;  ///< Pino IN1 de controle do motor esquerdo.
+static constexpr uint8_t LEFT_IN2 = 13;  ///< Pino IN2 de controle do motor esquerdo.
 static constexpr uint8_t RIGHT_IN1 = 32; ///< Pino IN1 de controle do motor direito.
 static constexpr uint8_t RIGHT_IN2 = 33; ///< Pino IN2 de controle do motor direito.
 
