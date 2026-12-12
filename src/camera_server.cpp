@@ -171,7 +171,7 @@ bool cameraServerBegin() {
     cameraConfig.pin_reset = RESET_GPIO_NUM;
     cameraConfig.xclk_freq_hz = 20000000;
     cameraConfig.pixel_format = PIXFORMAT_JPEG;
-    cameraConfig.frame_size = FRAMESIZE_QVGA;
+    cameraConfig.frame_size = FRAMESIZE_QQVGA;
     cameraConfig.jpeg_quality = 32;
     cameraConfig.fb_count = 2;
     cameraConfig.grab_mode = CAMERA_GRAB_LATEST;

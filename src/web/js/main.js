@@ -5,6 +5,7 @@ import nipplejs from "nipplejs";
 let x = 0, y = 0, timer;
 let controlSocket;
 let controlReconnectTimer;
+let controlEvents; // AbortController dos listeners do socket atual
 
 const CONTROL_SOCKET_URL = `ws://${window.location.hostname}:82/`;
 const CONTROL_RECONNECT_DELAY_MS = 1000;
@@ -17,13 +18,21 @@ const enviar = (x, y) => {
 
 const conectarControle = () => {
     clearTimeout(controlReconnectTimer);
-    controlSocket = new WebSocket(CONTROL_SOCKET_URL);
 
-    controlSocket.addEventListener("open", () => enviar(x, y));
-    controlSocket.addEventListener("close", () => {
+    // descarta a conexão anterior sem disparar a reconexão automática
+    controlEvents?.abort();
+    controlSocket?.close();
+
+    controlEvents = new AbortController();
+    const { signal } = controlEvents;
+    const socket = new WebSocket(CONTROL_SOCKET_URL);
+    controlSocket = socket;
+
+    socket.addEventListener("open", () => enviar(x, y), { signal });
+    socket.addEventListener("close", () => {
         controlReconnectTimer = setTimeout(conectarControle, CONTROL_RECONNECT_DELAY_MS);
-    });
-    controlSocket.addEventListener("error", () => controlSocket.close());
+    }, { signal });
+    socket.addEventListener("error", () => socket.close(), { signal });
 };
 
 const joystick = nipplejs.create({
@@ -36,6 +45,7 @@ const joystick = nipplejs.create({
 });
 
 joystick.on("start", () => {
+    clearInterval(timer);
     timer = setInterval(() => enviar(x.toFixed(2), y.toFixed(2)), 40);
 });
 
@@ -50,8 +60,6 @@ joystick.on("end", () => {
     enviar(0, 0);
 });
 
-conectarControle();
-
 /* ====== Stream da câmera ====== */
 
 const STREAM_URL = `http://${window.location.hostname}:81/stream`;
@@ -63,11 +71,16 @@ const restartButton = document.getElementById("btn-reiniciar");
 
 let reconnectTimer = null;
 
-const refreshStream = () => {
+const refreshCamera = () => {
     clearTimeout(reconnectTimer);
     camera.hidden = true;
     loader.hidden = false;
     camera.src = `${STREAM_URL}?t=${Date.now()}`;
+};
+
+const refreshStream = () => {
+    conectarControle();
+    refreshCamera();
 };
 
 camera.addEventListener("load", () => {
@@ -78,13 +91,11 @@ camera.addEventListener("load", () => {
 camera.addEventListener("error", () => {
     camera.hidden = true;
     loader.hidden = false;
-    reconnectTimer = setTimeout(refreshStream, RECONNECT_DELAY_MS);
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(refreshCamera, RECONNECT_DELAY_MS); // só a câmera
 });
 
-restartButton.addEventListener("click", () => {
-    clearTimeout(reconnectTimer);
-    refreshStream();
-});
+restartButton.addEventListener("click", refreshStream);
 
 if (document.readyState === "complete") {
     refreshStream();
